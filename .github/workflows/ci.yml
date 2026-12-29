@@ -1,0 +1,23 @@
+name: Synthetic frontend CI
+
+on: [push]
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-frontend-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm run lint --silent
+      - run: npm run build
+      - name: Check synthetic CI policy
+        run: test ! -f ci-reject.txt

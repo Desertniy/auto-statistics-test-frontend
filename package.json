@@ -1,0 +1,9 @@
+{
+  "name": "synthetic-sandbox-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "node --check label.mjs && node --check build.mjs",
+    "build": "node --test label.test.mjs && node build.mjs"
+  }
+}
