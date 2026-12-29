@@ -1,4 +1,4 @@
-export const releaseLabel = 'sandbox-seed';
+export const releaseLabel = 'sandbox-f-910-t08';
 
 export function renderPage(label = releaseLabel) {
   if (!/^sandbox-[a-z0-9-]+$/.test(label)) {
